@@ -1,0 +1,6 @@
+@import "./global.css";
+
+.email,
+.password {
+  width: 100%;
+}
