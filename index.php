@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
@@ -71,11 +75,38 @@
                 >
               </li>
 
-              <li class="nav-item">
-                <a class="nav-link" href="html/login.html"
-                  ><i class="fas fa-user me-1"></i> Sign Up/Sign in</a
-                >
-              </li>
+              <?php if (!isset($_SESSION["user_id"])): ?>
+
+    <!-- Usuário NÃO logado -->
+    <li class="nav-item">
+      <a class="nav-link" href="html/login.html">
+        <i class="fas fa-user me-1"></i> Sign Up/Sign in
+      </a>
+    </li>
+
+<?php else: ?>
+
+    <!-- Usuário logado: mostrar ícone -->
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" 
+         href="#" role="button" data-bs-toggle="dropdown">
+
+        <i class="fas fa-user-circle fa-lg me-1"></i>
+        <span><?php echo $_SESSION["user_name"]; ?></span>
+
+      </a>
+
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+          <a class="dropdown-item" href="php/logout.php">
+            <i class="fas fa-sign-out-alt me-2 text-danger"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </li>
+
+<?php endif; ?>
+
 
               <!--
                 <li class="nav-item client">
